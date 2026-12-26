@@ -3,8 +3,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ОДИН ГОСТЬ — Новогодняя игра</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ОДИН ЧЕЛОВЕК | БІР АДАМ</title>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -12,602 +12,616 @@
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif}
+html,body{margin:0;min-height:100%;font-family:Arial,sans-serif}
 body{
-  color:white;overflow-x:hidden;
-  background:
-  radial-gradient(circle at 50% 15%,#244d85 0%,transparent 38%),
-  linear-gradient(135deg,#020817,#071c3b 55%,#020817);
+ color:white;
+ background:radial-gradient(ellipse at top,#194c83,#071a36 55%,#020817);
+ overflow-x:hidden;
 }
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
-.rays{
- position:fixed;inset:-50%;pointer-events:none;z-index:0;
- background:repeating-conic-gradient(from 0deg at 50% 50%,
- transparent 0deg,transparent 9deg,rgba(255,210,90,.07) 10deg,transparent 12deg);
- animation:rotate 90s linear infinite;
-}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.app{position:relative;z-index:2;min-height:100vh;padding:22px;text-align:center}
-h1{
- font-size:clamp(42px,8vw,100px);margin:10px 0;
- color:#ffe59a;text-shadow:0 0 15px #ffbd36,0 5px 25px #000;
- letter-spacing:4px
-}
-.subtitle{font-size:clamp(17px,2.5vw,30px);color:#fff0c5}
-.gold{color:#ffdf86}
-.panel{
- background:rgba(2,12,32,.82);border:2px solid #d8ae58;
- border-radius:22px;padding:20px;margin:18px auto;
- max-width:1100px;box-shadow:0 0 30px #0008,0 0 18px #d9a94333
-}
+button,input{font:inherit}
 button{
- border:0;border-radius:12px;padding:13px 20px;margin:5px;
- background:linear-gradient(135deg,#ffe49a,#c58a2d);
- color:#251600;font-size:16px;font-weight:bold;cursor:pointer
+ cursor:pointer;border:0;border-radius:12px;padding:13px 20px;
+ font-weight:bold;background:linear-gradient(135deg,#ffe9a4,#d99a32);
+ color:#281900;margin:5px;
 }
-button:hover{filter:brightness(1.12)}
-input,select{
- width:100%;padding:14px;margin:8px 0;border-radius:10px;
- border:1px solid #d8ae58;font-size:16px
+button:disabled{opacity:.5;cursor:not-allowed}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ border:2px solid #d7ad58;margin:7px 0;
 }
-.hidden{display:none!important}
-#qr{width:190px;height:190px;background:white;padding:8px;border-radius:12px}
-.main-layout{
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.app{position:relative;z-index:2;min-height:100vh;padding:18px;text-align:center}
+.header h1{
+ font-size:clamp(38px,7vw,90px);color:#ffe59b;
+ text-shadow:0 0 20px #e5a82d,0 5px 18px #000;
+ margin:10px 0;letter-spacing:3px
+}
+.subtitle{font-size:clamp(16px,2.5vw,27px);color:#fff0c8}
+.gold{color:#ffe39a}
+.panel{
+ background:rgba(3,15,39,.87);
+ border:2px solid #cba34f;border-radius:20px;
+ padding:18px;margin:14px auto;
+ box-shadow:0 0 25px #0008;
+}
+.host-layout{
  display:grid;grid-template-columns:1fr 1.2fr 1fr;
- gap:18px;align-items:center;max-width:1500px;margin:auto
+ gap:14px;max-width:1600px;margin:auto;align-items:center
 }
-@media(max-width:850px){.main-layout{grid-template-columns:1fr}}
-.tree-area{position:relative;min-height:450px;display:flex;justify-content:center;align-items:center}
+@media(max-width:850px){.host-layout{grid-template-columns:1fr}}
+.tree-area{height:440px;position:relative;display:flex;justify-content:center;align-items:center}
 .tree{
- width:0;height:0;position:relative;
- border-left:150px solid transparent;border-right:150px solid transparent;
- border-bottom:390px solid #087849;
- filter:drop-shadow(0 0 22px #00b87588)
+ position:relative;width:0;height:0;
+ border-left:145px solid transparent;
+ border-right:145px solid transparent;
+ border-bottom:380px solid #087346;
+ filter:drop-shadow(0 0 18px #00b87566)
 }
 .tree:before{
- content:"";position:absolute;left:-120px;top:95px;
- border-left:120px solid transparent;border-right:120px solid transparent;
- border-bottom:310px solid #0a9957
+ content:"";position:absolute;left:-115px;top:90px;
+ border-left:115px solid transparent;
+ border-right:115px solid transparent;
+ border-bottom:290px solid #0a9254
 }
 .tree:after{
- content:"";position:absolute;left:-90px;top:195px;
- border-left:90px solid transparent;border-right:90px solid transparent;
- border-bottom:220px solid #0caa62
+ content:"";position:absolute;left:-85px;top:185px;
+ border-left:85px solid transparent;
+ border-right:85px solid transparent;
+ border-bottom:190px solid #0ba35d
 }
 .star{
- position:absolute;top:-45px;left:-27px;z-index:3;
- color:#ffe47a;font-size:55px;text-shadow:0 0 20px gold
+ position:absolute;left:-29px;top:-50px;z-index:3;
+ color:#ffe36b;font-size:58px;text-shadow:0 0 20px gold
 }
 .trunk{
- position:absolute;top:390px;left:-28px;width:56px;height:65px;
- background:#70401f;border-radius:5px
+ position:absolute;top:380px;left:-25px;width:50px;height:60px;
+ background:#70401e
 }
-.ornaments{
- position:absolute;inset:0;z-index:5;pointer-events:none
-}
-.ornament{
- position:absolute;width:42px;height:42px;border-radius:50%;
- background:radial-gradient(circle at 30% 25%,#fff5bd,#e8a72e 55%,#8d4c0b);
- border:2px solid #ffe7a4;color:#251600;
+#ornaments{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ball{
+ position:absolute;width:39px;height:39px;border-radius:50%;
  display:flex;align-items:center;justify-content:center;
- font-size:10px;font-weight:bold;overflow:hidden;
+ background:radial-gradient(circle at 30% 25%,#fff4bd,#e6a52b 60%,#874900);
+ border:2px solid #fff0a5;color:#281700;
+ font-size:9px;font-weight:bold;overflow:hidden;
  box-shadow:0 0 12px #ffd65a
 }
-#guestNames{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-.name-chip{
- background:#e9bd5e;color:#291900;border-radius:20px;
- padding:8px 12px;font-weight:bold
+#names{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.name{
+ background:#f2cf75;color:#251600;border-radius:20px;
+ padding:7px 12px;font-size:13px;font-weight:bold
 }
+.timer{font-size:clamp(38px,5vw,65px);color:#ffe39a;font-weight:bold}
+.nomination{font-size:clamp(19px,2.7vw,34px);font-weight:bold;color:#ffe39a;min-height:90px}
 #photos{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px
 }
-.photo-card{background:#10284a;padding:8px;border-radius:12px}
-.photo-card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
-.timer{font-size:clamp(35px,5vw,60px);font-weight:bold;color:#ffe08b}
-.nomination{font-size:clamp(20px,3vw,34px);color:#ffe59a;font-weight:bold}
-.small{font-size:13px;color:#d9e6ff}
-.status{color:#b7ffcf;font-weight:bold}
-#notice{min-height:24px;color:#ffe59a}
-footer{margin-top:25px;color:#ffe4a0;font-size:20px}
+.photo{background:#102a4b;padding:8px;border-radius:12px}
+.photo img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+#cameraVideo{width:100%;max-width:450px;border-radius:14px;background:#000}
+#cameraCanvas{display:none}
+.hidden{display:none!important}
+.status{color:#b9ffcf}
+footer{margin:25px;color:#ffe39a;font-size:20px}
 </style>
 </head>
 
 <body>
 <canvas id="snow"></canvas>
-<div class="rays"></div>
 
 <div class="app">
-  <h1>ОДИН ГОСТЬ</h1>
-  <div class="subtitle">🎄 Новогодняя игра • Жаңа жылдық ойын 🎄</div>
-  <div class="gold">Тамада Лучи</div>
+<header class="header">
+ <h1>🎄 ОДИН ЧЕЛОВЕК 🎄</h1>
+ <div class="subtitle">БІР АДАМ • НОВОГОДНЯЯ ИГРА</div>
+ <p class="gold">✨ Тамада Лучи ✨</p>
+ <button onclick="setLanguage('ru')">🇷🇺 Русский</button>
+ <button onclick="setLanguage('kz')">🇰🇿 Қазақша</button>
+</header>
 
-  <!-- ЭКРАН ГОСТЯ -->
-  <section id="guestScreen" class="panel hidden">
-    <h2 class="gold">Добро пожаловать!</h2>
-    <p>Введите пароль для участия</p>
-    <input id="guestPassword" type="password" placeholder="Пароль">
-    <button onclick="checkGuestPassword()">Войти</button>
+<!-- СТРАНИЦА ГОСТЯ -->
+<section id="guestPage" class="panel hidden" style="max-width:600px">
+ <h2 class="gold" data-i18n="welcome">Добро пожаловать!</h2>
+ <div id="registration">
+  <p data-i18n="register">Регистрация участника</p>
+  <input id="firstName" maxlength="30" placeholder="Имя">
+  <input id="lastName" maxlength="30" placeholder="Фамилия">
+  <button onclick="registerGuest()" data-i18n="registerButton">Зарегистрироваться</button>
+  <div class="timer" id="guestRegTimer">01:00</div>
+  <p id="regMessage"></p>
+ </div>
 
-    <div id="guestForm" class="hidden">
-      <h2>Регистрация участника</h2>
-      <input id="guestName" maxlength="30" placeholder="Ваше имя">
-      <p>Сфотографируйте человека, который сидит рядом с вами:</p>
-      <input id="guestPhoto" type="file" accept="image/*" capture="environment">
-      <button onclick="sendGuest()">Отправить</button>
-      <div id="guestTimer" class="timer">01:00</div>
-      <p id="guestStatus" class="status"></p>
+ <div id="guestGame" class="hidden">
+  <h2 class="gold" data-i18n="yourTask">Ваша номинация</h2>
+  <div class="nomination" id="guestNomination">Ожидайте START</div>
+  <div class="timer" id="guestGameTimer">01:00</div>
+  <p data-i18n="cameraText">Сфотографируйте человека, который подходит под номинацию.</p>
+
+  <button id="cameraButton" onclick="startCamera()" data-i18n="openCamera">Открыть камеру</button>
+  <br>
+  <video id="cameraVideo" autoplay playsinline class="hidden"></video>
+  <canvas id="cameraCanvas"></canvas>
+  <br>
+  <button id="takePhoto" class="hidden" onclick="takePhoto()" data-i18n="takePhoto">Сделать фото</button>
+  <p id="photoMessage"></p>
+ </div>
+ <p id="guestClosed" class="hidden gold">Игра завершена. Спасибо за участие!</p>
+</section>
+
+<!-- ГЛАВНЫЙ LED-ЭКРАН -->
+<section id="hostPage">
+ <div class="host-layout">
+  <div class="panel">
+   <h2 class="gold" data-i18n="scan">СКАНИРУЙ QR-КОД</h2>
+   <img id="qrCode" width="200" height="200" alt="QR-код"
+    style="background:white;padding:8px;border-radius:12px">
+   <p data-i18n="scanText">Отсканируйте код телефоном</p>
+   <p class="status" id="connection">Подключение...</p>
+   <h3 class="gold" data-i18n="registrationTimer">Таймер регистрации</h3>
+   <div class="timer" id="hostRegTimer">01:00</div>
+  </div>
+
+  <div>
+   <div class="tree-area">
+    <div class="tree">
+     <div class="star">★</div>
+     <div class="trunk"></div>
+     <div id="ornaments"></div>
     </div>
-    <div id="guestClosed" class="hidden">
-      <h2 class="gold">Регистрация завершена!</h2>
-      <p>Спасибо за участие!</p>
-    </div>
-  </section>
+   </div>
+   <h2 class="gold">🎄 НОВОГОДНЯЯ ЁЛКА 🎄</h2>
+   <div id="names"></div>
+   <p id="guestCount">Участников: 0</p>
+  </div>
 
-  <!-- ОСНОВНОЙ LED ЭКРАН -->
-  <section id="ledScreen">
-    <div class="main-layout">
-      <div class="panel">
-        <h2 class="gold">СКАНИРУЙ QR-КОД</h2>
-        <img id="qr" alt="QR-код">
-        <p>Отсканируйте код телефоном</p>
-        <p class="small">Сфотографируйте человека рядом с вами</p>
-        <div id="connection" class="status">Подключение...</div>
-      </div>
+  <div class="panel">
+   <h2 class="gold" data-i18n="gameTimer">ТАЙМЕР ИГРЫ</h2>
+   <div class="timer" id="hostGameTimer">01:00</div>
+   <h2 class="gold" data-i18n="nomination">НОМИНАЦИЯ</h2>
+   <div class="nomination" id="hostNomination">Ожидаем начало игры</div>
+   <p id="gameStatus" class="status"></p>
+  </div>
+ </div>
 
-      <div>
-        <div class="tree-area">
-          <div class="tree">
-            <div class="star">★</div>
-            <div class="trunk"></div>
-            <div class="ornaments" id="ornaments"></div>
-          </div>
-        </div>
-        <h2 class="gold">🎄 Наша новогодняя ёлка 🎄</h2>
-        <div id="guestNames"></div>
-      </div>
+ <div class="panel">
+  <h2 class="gold" data-i18n="photos">ФОТОГРАФИИ УЧАСТНИКОВ</h2>
+  <div id="photos"></div>
+ </div>
 
-      <div class="panel">
-        <h2 class="gold">ТАЙМЕР ИГРЫ</h2>
-        <div id="gameTimer" class="timer">02:00</div>
-        <h2 class="gold">НОМИНАЦИЯ</h2>
-        <div id="nomination" class="nomination">Ожидаем начало игры...</div>
-        <p id="guestCount">Участников: 0</p>
-      </div>
-    </div>
+ <div class="panel">
+  <h2 class="gold" data-i18n="hostControl">УПРАВЛЕНИЕ ВЕДУЩЕГО</h2>
+  <button onclick="openRegistration()" data-i18n="openRegistration">Открыть регистрацию</button>
+  <button onclick="startGame()" data-i18n="start">▶ START</button>
+  <button onclick="nextNomination()" data-i18n="next">Следующая номинация</button>
+  <button onclick="resetGame()" data-i18n="reset">Сбросить игру</button>
+  <p id="hostMessage"></p>
+ </div>
+</section>
 
-    <div class="panel">
-      <h2 class="gold">ФОТОГРАФИИ ГОСТЕЙ</h2>
-      <div id="photos"></div>
-    </div>
-
-    <div class="panel">
-      <h2 class="gold">ПАНЕЛЬ ВЕДУЩЕГО</h2>
-      <p>Пароль ведущего: 1414</p>
-      <input id="adminPassword" type="password" placeholder="Пароль ведущего">
-      <button onclick="unlockAdmin()">Открыть управление</button>
-
-      <div id="adminControls" class="hidden">
-        <h3 class="gold">Регистрация</h3>
-        <button onclick="startRegistration()">Начать регистрацию (60 сек.)</button>
-        <button onclick="closeRegistration()">Закрыть регистрацию</button>
-        <div id="adminRegTimer" class="timer">01:00</div>
-
-        <h3 class="gold">Таймер игры</h3>
-        <button onclick="startGameTimer()">Старт</button>
-        <button onclick="pauseGameTimer()">Пауза</button>
-        <button onclick="resetGameTimer()">Сбросить</button>
-
-        <h3 class="gold">Номинации</h3>
-        <button onclick="previousNomination()">Назад</button>
-        <button onclick="nextNomination()">Следующая номинация</button>
-        <button onclick="randomNomination()">Случайная номинация</button>
-      </div>
-      <div id="notice"></div>
-    </div>
-  </section>
-
-  <footer>✨ С Новым годом! • Жаңа жылыңызбен! ✨</footer>
+<footer>✨ С Новым годом! • Жаңа жылыңызбен! ✨</footer>
 </div>
 
 <script>
-/* ==========================================
-   ВСТАВЬ СЮДА СВОЙ FIREBASE CONFIG
-   Firebase Console → Project settings → Web app
-========================================== */
-
+/* ВСТАВЬ СВОЙ FIREBASE CONFIG */
 const firebaseConfig = {
-  apiKey: "ВСТАВЬ_API_KEY",
-  authDomain: "ВСТАВЬ_AUTH_DOMAIN",
-  projectId: "ВСТАВЬ_PROJECT_ID",
-  storageBucket: "ВСТАВЬ_STORAGE_BUCKET",
-  messagingSenderId: "ВСТАВЬ_MESSAGING_SENDER_ID",
-  appId: "ВСТАВЬ_APP_ID"
+ apiKey:"ВСТАВЬ_API_KEY",
+ authDomain:"ВСТАВЬ_AUTH_DOMAIN",
+ projectId:"ВСТАВЬ_PROJECT_ID",
+ storageBucket:"ВСТАВЬ_STORAGE_BUCKET",
+ messagingSenderId:"ВСТАВЬ_MESSAGING_SENDER_ID",
+ appId:"ВСТАВЬ_APP_ID"
 };
-
-const PASSWORD = "1414";
 
 const nominations = [
  ["Человек, который постоянно опаздывает на работу","Жұмысқа үнемі кешігіп келетін адам"],
  ["Главный косячник коллектива","Ұжымның ең үлкен қателік жасаушысы"],
- ["Человек, который постоянно спит на работе","Жұмыста үнемі ұйықтайтын адам"],
+ ["Человек, который спит на работе","Жұмыста ұйықтайтын адам"],
  ["Самый трудолюбивый сотрудник","Ең еңбекқор қызметкер"],
  ["Человек, который постоянно пьёт кофе","Үнемі кофе ішетін адам"],
  ["Самый весёлый сотрудник","Ең көңілді қызметкер"],
  ["Человек, который чаще всех сидит в телефоне","Телефонға ең көп қарайтын адам"],
  ["Самый разговорчивый сотрудник","Ең көп сөйлейтін адам"],
- ["Человек, который всегда опаздывает на совещания","Жиналысқа үнемі кешігетін адам"],
+ ["Человек, который опаздывает на совещания","Жиналысқа кешігетін адам"],
  ["Самый ответственный сотрудник","Ең жауапты қызметкер"],
- ["Человек, который постоянно ищет повод уйти пораньше","Жұмыстан ерте кетуге сылтау іздейтін адам"],
- ["Главный любитель перекусов на работе","Жұмыста тамақ жеуді жақсы көретін адам"],
- ["Человек, который знает все новости коллектива","Ұжымдағы барлық жаңалықты білетін адам"],
+ ["Человек, который хочет уйти пораньше","Жұмыстан ерте кеткісі келетін адам"],
+ ["Любитель перекусов на работе","Жұмыста тамақ жеуді жақсы көретін адам"],
+ ["Человек, который знает все новости","Барлық жаңалықты білетін адам"],
  ["Самый спокойный сотрудник","Ең сабырлы қызметкер"],
- ["Человек, который всегда спасает всех в последний момент","Соңғы сәтте бәріне көмектесетін адам"],
+ ["Человек, который всех выручает","Барлығына көмектесетін адам"],
  ["Самый модный сотрудник","Ең сәнді қызметкер"],
  ["Человек, который чаще всех смеётся","Ең көп күлетін адам"],
- ["Главный любимчик начальника","Бастықтың ең сүйікті қызметкері"],
- ["Человек, который всегда говорит: «Сейчас сделаю!»","Үнемі «Қазір жасаймын!» дейтін адам"],
+ ["Любимчик начальника","Бастықтың сүйіктісі"],
+ ["Человек, который всегда говорит «Сейчас сделаю!»","Үнемі «Қазір жасаймын!» дейтін адам"],
  ["Самый загадочный сотрудник","Ең жұмбақ қызметкер"]
 ];
 
-let db, storage;
-let participants = [];
-let photos = [];
-let state = {
-  regOpen:false, regEndsAt:0,
-  gameRunning:false, gameEndsAt:0,
-  gameRemainingMs:120000,
-  nominationIndex:0
+const translations = {
+ ru:{
+  welcome:"Добро пожаловать!",register:"Регистрация участника",
+  registerButton:"Зарегистрироваться",yourTask:"Ваша номинация",
+  cameraText:"Сфотографируйте человека, который подходит под номинацию.",
+  openCamera:"Открыть камеру",takePhoto:"Сделать фото",
+  scan:"СКАНИРУЙ QR-КОД",scanText:"Отсканируйте код телефоном",
+  registrationTimer:"Таймер регистрации",gameTimer:"ТАЙМЕР ИГРЫ",
+  nomination:"НОМИНАЦИЯ",photos:"ФОТОГРАФИИ УЧАСТНИКОВ",
+  hostControl:"УПРАВЛЕНИЕ ВЕДУЩЕГО",
+  openRegistration:"Открыть регистрацию",start:"▶ START",
+  next:"Следующая номинация",reset:"Сбросить игру"
+ },
+ kz:{
+  welcome:"Қош келдіңіз!",register:"Қатысушыны тіркеу",
+  registerButton:"Тіркелу",yourTask:"Сіздің номинацияңыз",
+  cameraText:"Номинацияға сәйкес келетін адамды суретке түсіріңіз.",
+  openCamera:"Камераны ашу",takePhoto:"Суретке түсіру",
+  scan:"QR-КОДТЫ СКАНЕРЛЕҢІЗ",scanText:"Телефонмен QR-кодты сканерлеңіз",
+  registrationTimer:"Тіркелу таймері",gameTimer:"ОЙЫН ТАЙМЕРІ",
+  nomination:"НОМИНАЦИЯ",photos:"ҚАТЫСУШЫЛАРДЫҢ СУРЕТТЕРІ",
+  hostControl:"ЖҮРГІЗУШІНІҢ БАСҚАРУЫ",
+  openRegistration:"Тіркеуді ашу",start:"▶ БАСТАУ",
+  next:"Келесі номинация",reset:"Ойынды қайта бастау"
+ }
 };
-let initialized = false;
 
-const isGuest = new URLSearchParams(location.search).get("join") === "1";
+let lang="ru";
+let db=null,storage=null;
+let state={
+ registrationOpen:false,registrationEndsAt:0,
+ started:false,nominationIndex:0,
+ gameEndsAt:0,gameDuration:60000
+};
+let guests=[],photoList=[],cameraStream=null;
+let isGuest=new URLSearchParams(location.search).get("join")==="1";
+let registered=false;
+let closingRegistration=false;
 
-if(isGuest){
-  document.getElementById("guestScreen").classList.remove("hidden");
-  document.getElementById("ledScreen").classList.add("hidden");
-}else{
-  const joinUrl = location.origin + location.pathname + "?join=1";
-  document.getElementById("qr").src =
-    "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" +
-    encodeURIComponent(joinUrl);
-}
-
-function showNotice(message){
-  document.getElementById("notice").textContent = message;
-}
-
-function initFirebase(){
-  if(!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith("ВСТАВЬ")){
-    if(!isGuest) document.getElementById("connection").textContent =
-      "Добавьте Firebase Config в код";
-    return;
-  }
-
-  try{
-    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    db = firebase.firestore();
-    storage = firebase.storage();
-    initialized = true;
-    startRealtime();
-  }catch(error){
-    console.error(error);
-    if(!isGuest) document.getElementById("connection").textContent =
-      "Ошибка подключения Firebase";
-  }
-}
-
-function startRealtime(){
-  db.collection("game").doc("state").onSnapshot(doc=>{
-    if(doc.exists) state = {...state,...doc.data()};
-    updateScreen();
-  },error=>console.error(error));
-
-  db.collection("participants").orderBy("createdAt","asc").onSnapshot(snapshot=>{
-    participants = snapshot.docs.map(d=>({id:d.id,...d.data()}));
-    renderParticipants();
-  },error=>console.error(error));
-
-  db.collection("photos").orderBy("createdAt","desc").onSnapshot(snapshot=>{
-    photos = snapshot.docs.map(d=>({id:d.id,...d.data()}));
-    renderPhotos();
-  },error=>console.error(error));
-
-  if(!isGuest) document.getElementById("connection").textContent =
-    "Подключено к Firebase";
-}
-
-async function saveState(data){
-  if(!initialized) return;
-  await db.collection("game").doc("state").set(data,{merge:true});
-}
-
-function updateScreen(){
-  const now = Date.now();
-
-  if(state.regOpen && state.regEndsAt && now >= state.regEndsAt){
-    closeRegistration();
-  }
-
-  if(state.gameRunning && state.gameEndsAt && now >= state.gameEndsAt){
-    pauseGameTimer();
-  }
-
-  const regLeft = state.regOpen ? Math.max(0,state.regEndsAt-now) : 0;
-  const gameLeft = state.gameRunning
-    ? Math.max(0,state.gameEndsAt-now)
-    : (state.gameRemainingMs || 120000);
-
-  document.getElementById("adminRegTimer").textContent = formatTime(regLeft);
-  document.getElementById("gameTimer").textContent = formatTime(gameLeft);
-
-  if(isGuest){
-    document.getElementById("guestTimer").textContent = formatTime(regLeft);
-    const form = document.getElementById("guestForm");
-    const closed = document.getElementById("guestClosed");
-
-    if(state.regOpen){
-      if(sessionStorage.getItem("guestRegistered") !== "yes"){
-        form.classList.remove("hidden");
-        closed.classList.add("hidden");
-      }
-    }else if(sessionStorage.getItem("guestRegistered") !== "yes"){
-      form.classList.add("hidden");
-      closed.classList.remove("hidden");
-    }
-  }
-
-  const index = Number(state.nominationIndex || 0);
-  document.getElementById("nomination").textContent =
-    nominations[index]?.[0] || nominations[0][0];
+function setLanguage(language){
+ lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key])el.textContent=translations[lang][key];
+ });
+ renderNomination();
 }
 
 function formatTime(ms){
-  const total = Math.ceil(Math.max(0,ms)/1000);
-  return String(Math.floor(total/60)).padStart(2,"0")+":"+
-         String(total%60).padStart(2,"0");
+ let seconds=Math.max(0,Math.ceil(ms/1000));
+ return String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+        String(seconds%60).padStart(2,"0");
 }
 
-setInterval(updateScreen,500);
+function init(){
+ if(isGuest){
+  document.getElementById("guestPage").classList.remove("hidden");
+  document.getElementById("hostPage").classList.add("hidden");
+ }else{
+  const joinURL=location.origin+location.pathname+"?join=1";
+  document.getElementById("qrCode").src=
+   "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+
+   encodeURIComponent(joinURL);
+ }
 
-function checkGuestPassword(){
-  if(document.getElementById("guestPassword").value !== PASSWORD){
-    alert("Неверный пароль!");
-    return;
-  }
-  sessionStorage.setItem("passwordAccepted","yes");
-  document.getElementById("guestForm").classList.remove("hidden");
-  document.getElementById("guestPassword").parentElement
-    .querySelector("button").classList.add("hidden");
-  document.getElementById("guestPassword").classList.add("hidden");
+ if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith("ВСТАВЬ")){
+  document.getElementById("connection").textContent="Сначала добавьте Firebase Config";
+  return;
+ }
+
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  db=firebase.firestore();
+  storage=firebase.storage();
+  subscribe();
+ }catch(e){
+  console.error(e);
+  document.getElementById("connection").textContent="Ошибка Firebase";
+ }
 }
 
-async function sendGuest(){
-  if(!initialized){alert("Сервис пока не подключён.");return;}
-  if(!state.regOpen){alert("Регистрация закрыта.");return;}
-  if(sessionStorage.getItem("passwordAccepted") !== "yes"){
-    alert("Сначала введите пароль.");return;
-  }
-  if(sessionStorage.getItem("guestRegistered") === "yes"){
-    alert("Вы уже зарегистрированы.");return;
-  }
+function subscribe(){
+ db.collection("game").doc("main").onSnapshot(doc=>{
+  if(doc.exists)state={...state,...doc.data()};
+  updateUI();
+ },e=>console.error(e));
 
-  const name = document.getElementById("guestName").value.trim();
-  const file = document.getElementById("guestPhoto").files[0];
+ db.collection("participants").orderBy("createdAt","asc").onSnapshot(s=>{
+  guests=s.docs.map(d=>({id:d.id,...d.data()}));
+  renderGuests();
+ },e=>console.error(e));
 
-  if(!name){alert("Введите имя.");return;}
-  if(!file){alert("Выберите фотографию.");return;}
-  if(!file.type.startsWith("image/")){alert("Можно загружать только фотографии.");return;}
-  if(file.size > 8*1024*1024){alert("Размер фотографии должен быть меньше 8 МБ.");return;}
+ db.collection("photos").orderBy("createdAt","desc").limit(50).onSnapshot(s=>{
+  photoList=s.docs.map(d=>d.data());
+  renderPhotos();
+ },e=>console.error(e));
 
-  const button = document.querySelector("#guestForm button");
-  button.disabled = true;
-  button.textContent = "Загрузка...";
-
-  try{
-    const id = db.collection("participants").doc().id;
-    const path = "guest-photos/"+id+"_"+Date.now();
-    const ref = storage.ref(path);
-    await ref.put(file);
-    const url = await ref.getDownloadURL();
-
-    await db.collection("participants").doc(id).set({
-      name:name,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    await db.collection("photos").add({
-      name:name,
-      url:url,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    sessionStorage.setItem("guestRegistered","yes");
-    document.getElementById("guestForm").classList.add("hidden");
-    document.getElementById("guestClosed").classList.remove("hidden");
-    document.getElementById("guestStatus").textContent = "Успешно отправлено!";
-  }catch(error){
-    console.error(error);
-    alert("Не удалось отправить данные. Проверьте интернет и настройки Firebase.");
-  }finally{
-    button.disabled = false;
-    button.textContent = "Отправить";
-  }
+ document.getElementById("connection").textContent="Firebase подключён";
 }
 
-function renderParticipants(){
-  document.getElementById("guestCount").textContent =
-    "Участников: "+participants.length;
+async function saveState(data){
+ if(!db)return;
+ await db.collection("game").doc("main").set(data,{merge:true});
+}
 
-  const names = document.getElementById("guestNames");
-  names.innerHTML = "";
+function updateUI(){
+ const now=Date.now();
+ const regLeft=state.registrationOpen?
+  Math.max(0,state.registrationEndsAt-now):0;
+ const gameLeft=state.started?
+  Math.max(0,state.gameEndsAt-now):0;
 
-  participants.forEach((p,i)=>{
-    const chip = document.createElement("span");
-    chip.className = "name-chip";
-    chip.textContent = p.name || "Гость";
-    names.appendChild(chip);
+ document.getElementById("hostRegTimer").textContent=formatTime(regLeft);
+ document.getElementById("hostGameTimer").textContent=formatTime(gameLeft);
+
+ if(isGuest){
+  document.getElementById("guestRegTimer").textContent=formatTime(regLeft);
+  document.getElementById("guestGameTimer").textContent=formatTime(gameLeft);
+
+  const registration=document.getElementById("registration");
+  const game=document.getElementById("guestGame");
+  const closed=document.getElementById("guestClosed");
+
+  if(registered){
+   registration.classList.add("hidden");
+   game.classList.toggle("hidden",!state.started);
+   closed.classList.toggle("hidden",state.started);
+  }else if(state.registrationOpen&&regLeft>0){
+   registration.classList.remove("hidden");
+   game.classList.add("hidden");
+   closed.classList.add("hidden");
+  }else{
+   registration.classList.add("hidden");
+   game.classList.add("hidden");
+   closed.classList.remove("hidden");
+  }
+ }
+
+ renderNomination();
+
+ if(!isGuest&&state.registrationOpen&&regLeft===0&&!closingRegistration){
+  closingRegistration=true;
+  saveState({registrationOpen:false}).finally(()=>closingRegistration=false);
+ }
+}
+
+function renderNomination(){
+ const index=Number(state.nominationIndex||0);
+ const item=nominations[index]||nominations[0];
+ document.getElementById("hostNomination").textContent=item[0]+"\n"+item[1];
+ document.getElementById("guestNomination").textContent=item[0]+"\n"+item[1];
+}
+
+async function openRegistration(){
+ if(!db)return alert("Подключите Firebase");
+ await saveState({
+  registrationOpen:true,
+  registrationEndsAt:Date.now()+60000,
+  started:false,
+  gameEndsAt:0,
+  nominationIndex:0
+ });
+ document.getElementById("hostMessage").textContent="Регистрация открыта на 60 секунд!";
+}
+
+async function registerGuest(){
+ if(!db)return alert("Сервис не подключён");
+ if(!state.registrationOpen||Date.now()>=state.registrationEndsAt)
+  return alert("Регистрация закрыта");
+
+ const first=document.getElementById("firstName").value.trim();
+ const last=document.getElementById("lastName").value.trim();
+ if(!first||!last)return alert("Введите имя и фамилию");
+
+ const fullName=first+" "+last;
+ const id=db.collection("participants").doc().id;
+
+ try{
+  await db.collection("participants").doc(id).set({
+   name:fullName,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+  localStorage.setItem("gameGuestId",id);
+  localStorage.setItem("gameGuestName",fullName);
+  registered=true;
+  updateUI();
+ }catch(e){
+  console.error(e);
+  alert("Ошибка регистрации. Проверьте интернет.");
+ }
+}
 
-  const ornaments = document.getElementById("ornaments");
-  ornaments.innerHTML = "";
-  const positions = [
-    [45,5],[20,18],[70,20],[5,40],[42,35],[80,42],
-    [25,58],[62,60],[10,75],[45,78],[75,80],[35,95]
-  ];
+async function startGame(){
+ if(!db)return alert("Подключите Firebase");
+ if(guests.length===0)return alert("Сначала зарегистрируйте гостей");
+ await saveState({
+  registrationOpen:false,
+  started:true,
+  nominationIndex:0,
+  gameEndsAt:Date.now()+60000,
+  gameDuration:60000
+ });
+ document.getElementById("hostMessage").textContent="Игра началась!";
+}
 
-  participants.slice(0,12).forEach((p,i)=>{
-    const ball = document.createElement("div");
-    ball.className = "ornament";
-    ball.textContent = (p.name || "Г").slice(0,7);
-    ball.style.left = positions[i][0]+"%";
-    ball.style.top = positions[i][1]+"%";
-    ornaments.appendChild(ball);
-  });
+async function nextNomination(){
+ if(!db)return;
+ const next=(Number(state.nominationIndex||0)+1)%nominations.length;
+ await saveState({
+  started:true,
+  nominationIndex:next,
+  gameEndsAt:Date.now()+60000,
+  gameDuration:60000
+ });
+}
+
+async function resetGame(){
+ if(!db)return;
+ if(!confirm("Сбросить состояние игры?"))return;
+ await saveState({
+  registrationOpen:false,
+  registrationEndsAt:0,
+  started:false,
+  nominationIndex:0,
+  gameEndsAt:0,
+  gameDuration:60000
+ });
+}
+
+function renderGuests(){
+ document.getElementById("guestCount").textContent=
+  "Участников: "+guests.length;
+
+ const names=document.getElementById("names");
+ const ornaments=document.getElementById("ornaments");
+ names.innerHTML="";
+ ornaments.innerHTML="";
+
+ const positions=[
+  [45,5],[20,18],[70,20],[5,40],[42,35],[80,42],
+  [25,58],[62,60],[10,75],[45,78],[75,80],[35,95],
+  [55,12],[30,40],[60,45],[15,60],[85,65],[45,65]
+ ];
+
+ guests.forEach((g,i)=>{
+  const chip=document.createElement("span");
+  chip.className="name";
+  chip.textContent=g.name||"Гость";
+  names.appendChild(chip);
+
+  if(i<positions.length){
+   const ball=document.createElement("div");
+   ball.className="ball";
+   ball.textContent=(g.name||"Г").slice(0,9);
+   ball.style.left=positions[i][0]+"%";
+   ball.style.top=positions[i][1]+"%";
+   ornaments.appendChild(ball);
+  }
+ });
 }
 
 function renderPhotos(){
-  const box = document.getElementById("photos");
-  box.innerHTML = "";
-
-  photos.forEach(p=>{
-    const card = document.createElement("div");
-    card.className = "photo-card";
-
-    const img = document.createElement("img");
-    img.src = p.url;
-    img.alt = "Фото гостя";
-    img.loading = "lazy";
-
-    const name = document.createElement("div");
-    name.textContent = p.name || "Гость";
-
-    card.appendChild(img);
-    card.appendChild(name);
-    box.appendChild(card);
-  });
+ const box=document.getElementById("photos");
+ box.innerHTML="";
+ photoList.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="photo";
+  const img=document.createElement("img");
+  img.src=p.url;
+  img.alt="Фото участника";
+  img.loading="lazy";
+  const caption=document.createElement("p");
+  caption.textContent=p.name||"Участник";
+  card.append(img,caption);
+  box.appendChild(card);
+ });
 }
 
-function unlockAdmin(){
-  if(document.getElementById("adminPassword").value !== PASSWORD){
-    alert("Неверный пароль ведущего!");
-    return;
+/* КАМЕРА ГОСТЯ */
+async function startCamera(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  alert("Камера недоступна. Откройте сайт по HTTPS в современном браузере.");
+  return;
+ }
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}},
+   audio:false
+  });
+  const video=document.getElementById("cameraVideo");
+  video.srcObject=cameraStream;
+  video.classList.remove("hidden");
+  document.getElementById("takePhoto").classList.remove("hidden");
+  document.getElementById("cameraButton").classList.add("hidden");
+ }catch(e){
+  console.error(e);
+  alert("Нет доступа к камере. Разрешите использование камеры в браузере.");
+ }
+}
+
+async function takePhoto(){
+ const video=document.getElementById("cameraVideo");
+ const canvas=document.getElementById("cameraCanvas");
+ if(!video.videoWidth)return alert("Камера ещё загружается");
+
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+ canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+
+ canvas.toBlob(async blob=>{
+  if(!blob)return alert("Не удалось сделать фото");
+  const button=document.getElementById("takePhoto");
+  button.disabled=true;
+
+  try{
+   const id=localStorage.getItem("gameGuestId");
+   const name=localStorage.getItem("gameGuestName")||"Участник";
+   if(!id||!state.started)throw new Error("Игра ещё не началась");
+
+   const path="game-photos/"+id+"_"+Date.now()+".jpg";
+   const ref=storage.ref(path);
+   await ref.put(blob,{contentType:"image/jpeg"});
+   const url=await ref.getDownloadURL();
+
+   await db.collection("photos").add({
+    name:name,url:url,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+   document.getElementById("photoMessage").textContent="Фото отправлено на экран!";
+  }catch(e){
+   console.error(e);
+   alert("Не удалось отправить фото. Попробуйте ещё раз.");
+  }finally{
+   button.disabled=false;
   }
-  document.getElementById("adminControls").classList.remove("hidden");
+ },"image/jpeg",0.85);
 }
 
-async function startRegistration(){
-  if(!initialized)return;
-  await saveState({
-    regOpen:true,
-    regEndsAt:Date.now()+60000
-  });
-  showNotice("Регистрация началась!");
-}
+/* ВОССТАНОВЛЕНИЕ РЕГИСТРАЦИИ ПРИ ПЕРЕЗАГРУЗКЕ */
+const savedId=localStorage.getItem("gameGuestId");
+if(savedId)registered=true;
 
-async function closeRegistration(){
-  if(!initialized)return;
-  await saveState({regOpen:false,regEndsAt:0});
-  showNotice("Регистрация закрыта.");
-}
+setInterval(updateUI,500);
 
-async function startGameTimer(){
-  if(!initialized)return;
-  const remaining = state.gameRemainingMs || 120000;
-  await saveState({
-    gameRunning:true,
-    gameEndsAt:Date.now()+remaining
-  });
-}
-
-async function pauseGameTimer(){
-  if(!initialized)return;
-  const remaining = state.gameRunning
-    ? Math.max(0,state.gameEndsAt-Date.now())
-    : (state.gameRemainingMs || 120000);
-
-  await saveState({
-    gameRunning:false,
-    gameEndsAt:0,
-    gameRemainingMs:remaining
-  });
-}
-
-async function resetGameTimer(){
-  await saveState({
-    gameRunning:false,
-    gameEndsAt:0,
-    gameRemainingMs:120000
-  });
-}
-
-async function setNomination(index){
-  index = (index+nominations.length)%nominations.length;
-  await saveState({nominationIndex:index});
-}
-
-function nextNomination(){
-  setNomination((Number(state.nominationIndex)||0)+1);
-}
-function previousNomination(){
-  setNomination((Number(state.nominationIndex)||0)-1);
-}
-function randomNomination(){
-  setNomination(Math.floor(Math.random()*nominations.length));
-}
-
-/* ПАДАЮЩИЙ СНЕГ НА ВЕСЬ ЭКРАН */
-const canvas = document.getElementById("snow");
-const ctx = canvas.getContext("2d");
-let flakes = [];
+/* СНЕГ */
+const snow=document.getElementById("snow");
+const ctx=snow.getContext("2d");
+let flakes=[];
 
 function resizeSnow(){
-  canvas.width = window.innerWidth * devicePixelRatio;
-  canvas.height = window.innerHeight * devicePixelRatio;
-  canvas.style.width = window.innerWidth+"px";
-  canvas.style.height = window.innerHeight+"px";
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-
-  const count = Math.min(220,Math.max(90,Math.floor(innerWidth/5)));
-  flakes = Array.from({length:count},()=>({
-    x:Math.random()*innerWidth,
-    y:Math.random()*innerHeight,
-    r:Math.random()*3+1,
-    speed:Math.random()*1.8+0.5,
-    wind:Math.random()*0.8-0.4,
-    alpha:Math.random()*0.6+0.3
-  }));
+ const dpr=Math.min(devicePixelRatio||1,2);
+ snow.width=innerWidth*dpr;
+ snow.height=innerHeight*dpr;
+ snow.style.width=innerWidth+"px";
+ snow.style.height=innerHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ flakes=Array.from({length:Math.min(180,Math.floor(innerWidth/6))},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*3+1,
+  speed:Math.random()*1.8+.5,
+  drift:Math.random()-.5
+ }));
 }
 
-function drawSnow(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-
-  for(const f of flakes){
-    ctx.beginPath();
-    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-    ctx.fillStyle="rgba(255,255,255,"+f.alpha+")";
-    ctx.shadowBlur=8;
-    ctx.shadowColor="white";
-    ctx.fill();
-
-    f.y += f.speed;
-    f.x += f.wind + Math.sin(f.y/35)*0.5;
-
-    if(f.y > innerHeight+10){
-      f.y=-10;
-      f.x=Math.random()*innerWidth;
-    }
-    if(f.x > innerWidth+10) f.x=-10;
-    if(f.x < -10) f.x=innerWidth+10;
-  }
-
-  requestAnimationFrame(drawSnow);
+function animateSnow(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ for(const f of flakes){
+  ctx.beginPath();
+  ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  ctx.shadowBlur=7;
+  ctx.shadowColor="white";
+  ctx.fill();
+  f.y+=f.speed;
+  f.x+=f.drift+Math.sin(f.y/35)*.4;
+  if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}
+  if(f.x>innerWidth)f.x=0;
+  if(f.x<0)f.x=innerWidth;
+ }
+ requestAnimationFrame(animateSnow);
 }
-
 window.addEventListener("resize",resizeSnow);
 resizeSnow();
-drawSnow();
+animateSnow();
 
-initFirebase();
+init();
 </script>
 </body>
 </html>

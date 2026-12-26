@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,9 +64,6 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       font-size: 14px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
       animation: slideInToast 0.4s ease, fadeOutToast 0.5s ease 3.5s forwards;
     }
     @keyframes slideInToast {
@@ -91,17 +88,10 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
     }
     .fullscreen-corner-btn:hover { background: var(--gold); color: #000; }
 
-    header {
-      text-align: center;
-      padding: 22px 20px 6px;
-      position: relative;
-      z-index: 10;
-    }
-
+    header { text-align: center; padding: 22px 20px 6px; position: relative; z-index: 10; }
     .badge-top {
       display: inline-block;
       color: var(--gold-light);
@@ -111,17 +101,14 @@
       font-weight: 600;
       margin-bottom: 4px;
     }
-
     h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(26px, 4.5vw, 48px);
       background: linear-gradient(180deg, #fff6d1 0%, #d4af37 55%, #997416 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
       margin-bottom: 8px;
     }
-
     .tamada-banner {
       display: inline-block;
       background: linear-gradient(90deg, #997416, #f9e29c, #d4af37, #997416);
@@ -131,17 +118,10 @@
       padding: 5px 28px;
       border-radius: 50px;
       letter-spacing: 2px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
       border: 2px solid #fff6d1;
     }
 
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 16px 20px 50px;
-      position: relative;
-      z-index: 10;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 16px 20px 50px; position: relative; z-index: 10; }
 
     .top-bar {
       display: flex;
@@ -155,7 +135,6 @@
       border-radius: 14px;
       padding: 12px 18px;
     }
-
     .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .btn {
@@ -167,14 +146,10 @@
       font-weight: 800;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
-    .btn:hover { transform: translateY(-2px); background: linear-gradient(135deg, #f9e29c, #d4af37); }
+    .btn:hover { background: linear-gradient(135deg, #f9e29c, #d4af37); }
     .btn-secondary { background: rgba(255, 255, 255, 0.1); color: var(--gold-light); border: 1px solid var(--gold); }
-    .btn-secondary:hover { background: rgba(212, 175, 55, 0.25); color: #fff; }
     .btn-danger { background: rgba(139, 30, 36, 0.85); color: #ffd7d7; border: 1px solid #ff6b6b; }
 
     .online-pill {
@@ -189,14 +164,7 @@
       font-size: 13px;
       font-weight: 800;
     }
-    .online-dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: #4caf50;
-      box-shadow: 0 0 10px #4caf50;
-      animation: blinkDot 1.4s infinite;
-    }
-    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .online-dot { width: 9px; height: 9px; border-radius: 50%; background: #4caf50; }
 
     .timer-widget {
       display: flex;
@@ -207,15 +175,8 @@
       border-radius: 10px;
       border: 1px solid var(--gold);
     }
-    .timer-display {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--gold-light);
-      min-width: 72px;
-      text-align: center;
-    }
-    .timer-display.warning { color: #ff5252; animation: pulseWarn 0.8s infinite; }
-    @keyframes pulseWarn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .timer-display { font-size: 24px; font-weight: 900; color: var(--gold-light); min-width: 72px; text-align: center; }
+    .timer-display.warning { color: #ff5252; }
     .timer-btn {
       background: rgba(212, 175, 55, 0.2);
       color: var(--gold-light);
@@ -226,14 +187,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .timer-btn:hover { background: var(--gold); color: #000; }
 
-    .host-grid {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 26px;
-      align-items: start;
-    }
+    .host-grid { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; }
     @media (max-width: 900px) { .host-grid { grid-template-columns: 1fr; } }
 
     .qr-card {
@@ -242,47 +197,21 @@
       border-radius: 16px;
       padding: 20px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
     .qr-card h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 19px; margin-bottom: 8px; }
-    #qrcode {
-      background: #fff;
-      padding: 12px;
-      border-radius: 12px;
-      display: inline-block;
-      margin: 8px auto 12px;
-    }
+    #qrcode { background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin: 8px auto 12px; }
     .guest-counter { font-size: 14px; color: var(--gold-light); font-weight: 600; margin-top: 6px; }
-    .guest-counter span {
-      display: inline-block;
-      background: var(--gold);
-      color: #000;
-      padding: 2px 9px;
-      border-radius: 20px;
-      font-weight: 800;
-      margin-left: 4px;
-    }
-    .sync-status { font-size: 11px; margin-top: 10px; color: #a5d6a7; }
+    .guest-counter span { background: var(--gold); color: #000; padding: 2px 9px; border-radius: 20px; font-weight: 800; margin-left: 4px; }
+    .sync-status { font-size: 11px; margin-top: 10px; color: #a5d6a7; word-break: break-word; }
 
     .book {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: var(--paper);
       border-radius: 10px 14px 14px 10px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(139, 90, 43, 0.2);
       border: 8px solid #4a2c11;
-      position: relative;
       min-height: 430px;
       overflow: hidden;
-    }
-    .book::after {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0; left: 50%;
-      width: 28px;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(74,44,17,0.28) 48%, rgba(40,20,5,0.4) 50%, rgba(74,44,17,0.22) 52%, rgba(0,0,0,0) 100%);
-      pointer-events: none;
     }
     .book-page { padding: 24px 28px; color: #2b1d0e; }
     .book-page-title {
@@ -316,14 +245,8 @@
       display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-    .empty-book-msg {
-      font-family: 'Marck Script', cursive;
-      font-size: 22px;
-      color: #8c7a6b;
-      text-align: center;
-      margin-top: 60px;
-    }
-    @media (max-width: 700px) { .book { grid-template-columns: 1fr; } .book::after { display: none; } }
+    .empty-book-msg { font-family: 'Marck Script', cursive; font-size: 22px; color: #8c7a6b; text-align: center; margin-top: 60px; }
+    @media (max-width: 700px) { .book { grid-template-columns: 1fr; } }
 
     .proverbs-card {
       background: var(--paper);
@@ -331,7 +254,6 @@
       border: 6px solid var(--gold);
       border-radius: 16px;
       padding: 32px 36px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
       max-width: 980px;
       margin: 0 auto;
     }
@@ -382,7 +304,6 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 0 45px rgba(212, 175, 55, 0.3);
     }
     .led-label { color: var(--gold-light); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 24px; }
     .led-quote {
@@ -412,7 +333,6 @@
       border: 2px solid var(--gold);
       border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
       text-align: center;
     }
     .guest-form-card h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); margin-bottom: 6px; font-size: 24px; }
@@ -430,9 +350,17 @@
       font-size: 15px;
       font-weight: 600;
       font-family: 'Montserrat', sans-serif;
-      outline: none;
     }
     .input-group textarea { min-height: 85px; resize: vertical; }
+    .error-box {
+      background: rgba(183, 28, 28, 0.35);
+      border: 1.5px solid #ff8a80;
+      color: #ffebee;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
     .success-box {
       background: rgba(46, 125, 50, 0.25);
       border: 2px solid #81c784;
@@ -451,7 +379,7 @@
 
   <div class="border-frame"></div>
   <div class="led-toast-container" id="toastContainer"></div>
-  <button class="fullscreen-corner-btn hidden" id="fullscreenBtn" type="button" onclick="toggleFullscreen()">⛶ На весь экран</button>
+  <button class="fullscreen-corner-btn hidden" id="fullscreenBtn" type="button" onclick="toggleFullscreen()">⛶ Толық экран</button>
 
   <header>
     <div class="badge-top">ТОЙ ОЙЫНЫ</div>
@@ -461,16 +389,15 @@
 
   <main class="container">
 
-    <!-- ЭКРАН ВЕДУЩЕГО (скрыт от гостей) -->
     <div id="hostView" class="hidden">
       <div class="top-bar">
         <div class="controls">
-          <button class="btn" id="btnShowBook" type="button" onclick="showTab('book')">📖 Книга и QR</button>
-          <button class="btn btn-secondary" id="btnShowGame" type="button" onclick="showTab('game')">🎯 7 пословиц</button>
+          <button class="btn" id="btnShowBook" type="button" onclick="showTab('book')">📖 Кітап және QR</button>
+          <button class="btn btn-secondary" id="btnShowGame" type="button" onclick="showTab('game')">🎯 7 мақал</button>
           <button class="btn btn-secondary" id="btnShowLed" type="button" onclick="showTab('led')">📺 LED-экран (<span id="proverbCount">0</span>)</button>
-          <button class="btn btn-danger" type="button" onclick="clearGuests()">🗑 Очистить</button>
-          <div class="online-pill" title="Гости, перешедшие по QR-коду">
-            <span class="online-dot"></span> Подключилось: <span id="connectedCount">0</span>
+          <button class="btn btn-danger" type="button" onclick="clearGuests()">🗑 Тазарту</button>
+          <div class="online-pill">
+            <span class="online-dot"></span> Қосылды: <span id="connectedCount">0</span>
           </div>
         </div>
 
@@ -487,25 +414,21 @@
         <div class="qr-card">
           <h2>Скан жасаңыз!</h2>
           <p style="font-size: 13px; color: #dbe4f3; margin-bottom: 10px;">
-            Сканируйте QR-код, введите имя, фамилию и отправьте свою смешную пословицу на LED-экран!
+            QR-кодты сканерлеп, аты-жөніңізді және мақалыңызды жіберіңіз!
           </p>
           <div id="qrcode"></div>
-          <div class="guest-counter">
-            Записалось в книгу: <span id="guestCount">0</span>
-          </div>
-          <div class="sync-status" id="syncStatus">Ожидание подключения...</div>
+          <div class="guest-counter">Кітаптағы қонақтар: <span id="guestCount">0</span></div>
+          <div class="sync-status" id="syncStatus">Қосылу күтілуде...</div>
         </div>
 
         <div class="book">
           <div class="book-page">
             <div class="book-page-title">Қонақтар кітабы</div>
             <ul id="leftPageList" class="guest-list"></ul>
-            <div id="emptyBookMsg" class="empty-book-msg">
-              Книга пока пуста...<br>Сканируйте QR-код!
-            </div>
+            <div id="emptyBookMsg" class="empty-book-msg">Кітап әзірге бос...<br>QR-кодты сканерлеңіз!</div>
           </div>
           <div class="book-page">
-            <div class="book-page-title">Книга гостей</div>
+            <div class="book-page-title">Мақалдар тізімі</div>
             <ul id="rightPageList" class="guest-list"></ul>
           </div>
         </div>
@@ -515,7 +438,7 @@
         <div class="proverbs-card">
           <h2>Кім тапқыр? (Адам аттарын қою ойыны)</h2>
           <div style="text-align: center; margin-bottom: 20px;">
-            <button class="btn" type="button" onclick="fillProverbs()">🎲 Есімдерді қою (Подставить имена)</button>
+            <button class="btn" type="button" onclick="fillProverbs()">🎲 Есімдерді қою</button>
           </div>
           <div class="proverb-list" id="proverbList"></div>
         </div>
@@ -525,43 +448,43 @@
         <div class="led-screen-card">
           <div class="led-label">★ Қонақтардың қызықты мақал-мәтелдері ★</div>
           <div class="led-quote" id="ledQuoteText">
-            Пока никто не отправил свою пословицу.<br>Сканируйте QR-код и напишите самую смешную!
+            Әзірге ешкім мақал жібермеді.<br>QR-код арқылы өзіңіздің мақалыңызды жазыңыз!
           </div>
           <div class="led-author hidden" id="ledAuthorText"></div>
           <div class="led-nav">
-            <button class="btn btn-secondary" type="button" onclick="prevLedProverb()">◀ Пред.</button>
-            <button class="btn" id="autoPlayBtn" type="button" onclick="toggleAutoPlay()">▶ Автопоказ</button>
-            <button class="btn btn-secondary" type="button" onclick="nextLedProverb()">След. ▶</button>
+            <button class="btn btn-secondary" type="button" onclick="prevLedProverb()">◀ Алдыңғы</button>
+            <button class="btn" id="autoPlayBtn" type="button" onclick="toggleAutoPlay()">▶ Автокөрсету</button>
+            <button class="btn btn-secondary" type="button" onclick="nextLedProverb()">Келесі ▶</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ЭКРАН ГОСТЯ (только форма регистрации) -->
     <div id="guestView" class="hidden">
       <div class="guest-form-card">
         <h2>Қош келдіңіз!</h2>
-        <p>Вы успешно подключились! Запишитесь в книгу гостей и отправьте свою смешную пословицу на LED-экран.</p>
+        <p>Қонақтар кітабына жазылып, қызықты мақалыңызды LED-экранға жіберіңіз.</p>
         <form id="guestForm" onsubmit="submitGuest(event)">
           <div class="input-group">
             <label for="firstName">Аты (Имя) *</label>
-            <input type="text" id="firstName" placeholder="Например: Арман" required>
+            <input type="text" id="firstName" placeholder="Мысалы: Арман" required>
           </div>
           <div class="input-group">
             <label for="lastName">Тегі (Фамилия) *</label>
-            <input type="text" id="lastName" placeholder="Например: Сериков" required>
+            <input type="text" id="lastName" placeholder="Мысалы: Серіков" required>
           </div>
           <div class="input-group">
-            <label for="guestProverb">Ваша смешная/интересная пословица (на LED-экран)</label>
-            <textarea id="guestProverb" placeholder="Например: Тойға барсаң, тойып бар!"></textarea>
+            <label for="guestProverb">Күлкілі / қызықты мақал (LED-экранға)</label>
+            <textarea id="guestProverb" placeholder="Мысалы: Тойға барсаң, тойып бар!"></textarea>
           </div>
           <button type="submit" id="submitBtn" class="btn" style="width: 100%; margin-top: 6px; padding: 13px;">
-            Жіберу (Отправить)
+            Жіберу
           </button>
         </form>
+        <div id="guestError" class="error-box hidden"></div>
         <div id="guestSuccess" class="success-box hidden">
           🎉 <strong>Рақмет!</strong><br>
-          Вы записаны в книгу гостей, а ваша пословица отправлена на LED-экран!
+          Сіз қонақтар кітабына жазылдыңыз, мақалыңыз LED-экранға жіберілді!
         </div>
       </div>
     </div>
@@ -569,14 +492,18 @@
   </main>
 
   <script>
-    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШУ FIREBASE REALTIME DATABASE (без / в конце)
-    // Пример: 'https://toi-game-default-rtdb.firebaseio.com'
+    // МҰНДА ӨЗ FIREBASE REALTIME DATABASE СІЛТЕМЕСІН ҚОЙЫҢЫЗ (соңында / болмасын)
+    // Мысалы: 'https://toi-game-default-rtdb.firebaseio.com'
     const FIREBASE_DB_URL = 'ВАША_ССЫЛКА_НА_FIREBASE';
 
-    const STORAGE_KEY_GUESTS = 'toi_guests_list_v5';
-    const STORAGE_KEY_CONNECTED = 'toi_connected_list_v5';
-    const isFirebaseConfigured = /^https?:\/\//i.test(FIREBASE_DB_URL.trim());
-    const dbBaseUrl = isFirebaseConfigured ? FIREBASE_DB_URL.trim().replace(/\/+$/, '') : '';
+    const STORAGE_KEY_GUESTS = 'toi_guests_list_v6';
+    const STORAGE_KEY_CONNECTED = 'toi_connected_list_v6';
+
+    const params = new URLSearchParams(window.location.search);
+    const dbFromQuery = (params.get('db') || '').trim();
+    const rawDbUrl = /^https?:\/\//i.test(dbFromQuery) ? dbFromQuery : FIREBASE_DB_URL.trim();
+    const isFirebaseConfigured = /^https?:\/\//i.test(rawDbUrl) && !rawDbUrl.includes('ВАША_ССЫЛКА');
+    const dbBaseUrl = isFirebaseConfigured ? rawDbUrl.replace(/\/+$/, '') : '';
 
     const PROVERBS = [
       '1. «Атың шықпаса [NAME]»',
@@ -598,7 +525,6 @@
     let timerRunning = false;
 
     function init() {
-      const params = new URLSearchParams(window.location.search);
       const isGuest = params.get('mode') === 'guest';
 
       if (isGuest) {
@@ -613,13 +539,23 @@
         generateQR();
         renderProverbs(false);
         fetchAllData();
-        setInterval(fetchAllData, 2500);
+        setInterval(fetchAllData, 2000);
         window.addEventListener('storage', (e) => {
-          if (e.key === STORAGE_KEY_GUESTS || e.key === STORAGE_KEY_CONNECTED) {
-            fetchAllData();
-          }
+          if (e.key === STORAGE_KEY_GUESTS || e.key === STORAGE_KEY_CONNECTED) fetchAllData();
         });
       }
+    }
+
+    function normalizeFirebaseList(data) {
+      if (!data) return [];
+      if (Array.isArray(data)) return data.filter(Boolean);
+      if (typeof data === 'object') {
+        return Object.entries(data)
+          .map(([key, value]) => value && typeof value === 'object' ? { _key: key, ...value } : null)
+          .filter(Boolean)
+          .sort((a, b) => (a.time || 0) - (b.time || 0));
+      }
+      return [];
     }
 
     async function notifyGuestConnected() {
@@ -634,8 +570,7 @@
         } catch (e) {}
       } else {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY_CONNECTED);
-          const list = raw ? JSON.parse(raw) : [];
+          const list = JSON.parse(localStorage.getItem(STORAGE_KEY_CONNECTED) || '[]');
           list.push(ping);
           localStorage.setItem(STORAGE_KEY_CONNECTED, JSON.stringify(list));
         } catch (e) {}
@@ -649,9 +584,7 @@
       toast.className = 'led-toast';
       toast.textContent = text;
       container.appendChild(toast);
-      setTimeout(() => {
-        if (toast.parentNode) toast.parentNode.removeChild(toast);
-      }, 4200);
+      setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 4200);
     }
 
     async function fetchAllData() {
@@ -661,39 +594,38 @@
       if (isFirebaseConfigured) {
         try {
           const [gRes, cRes] = await Promise.all([
-            fetch(`${dbBaseUrl}/guests.json`),
-            fetch(`${dbBaseUrl}/connected.json`)
+            fetch(`${dbBaseUrl}/guests.json?t=${Date.now()}`, { cache: 'no-store' }),
+            fetch(`${dbBaseUrl}/connected.json?t=${Date.now()}`, { cache: 'no-store' })
           ]);
-          const gData = gRes.ok ? await gRes.json() : null;
-          const cData = cRes.ok ? await cRes.json() : null;
-          guestsCache = gData && typeof gData === 'object' ? Object.values(gData).filter(Boolean) : [];
-          connectedList = cData && typeof cData === 'object' ? Object.values(cData).filter(Boolean) : [];
-          if (statusEl) statusEl.textContent = '● Онлайн-синхронизация активна';
+          if (!gRes.ok || !cRes.ok) throw new Error(`HTTP ${gRes.status}/${cRes.status}`);
+          const gData = await gRes.json();
+          const cData = await cRes.json();
+          guestsCache = normalizeFirebaseList(gData);
+          connectedList = normalizeFirebaseList(cData);
+          if (statusEl) statusEl.textContent = '● Онлайн-синхронизация қосулы';
         } catch (err) {
-          if (statusEl) statusEl.textContent = '⚠ Ошибка связи с базой данных';
+          if (statusEl) statusEl.textContent = `⚠ База қатесі (Rules/URL тексеріңіз): ${err.message}`;
         }
       } else {
         try {
-          const rawG = localStorage.getItem(STORAGE_KEY_GUESTS);
-          const rawC = localStorage.getItem(STORAGE_KEY_CONNECTED);
-          guestsCache = rawG ? JSON.parse(rawG) : [];
-          connectedList = rawC ? JSON.parse(rawC) : [];
+          guestsCache = JSON.parse(localStorage.getItem(STORAGE_KEY_GUESTS) || '[]');
+          connectedList = JSON.parse(localStorage.getItem(STORAGE_KEY_CONNECTED) || '[]');
         } catch (e) {
           guestsCache = [];
           connectedList = [];
         }
-        if (statusEl) statusEl.textContent = '● Локальный режим (укажите ссылку Firebase)';
+        if (statusEl) statusEl.textContent = '● Локалды режим (телефондар үшін Firebase сілтемесін қойыңыз)';
       }
 
       if (lastConnectedCount !== null && connectedList.length > lastConnectedCount) {
-        showToast('🟢 Гость подключился по QR-коду!');
+        showToast('🟢 Қонақ QR-код арқылы кірді!');
       }
       lastConnectedCount = connectedList.length;
 
       if (lastGuestsCount !== null && guestsCache.length > lastGuestsCount) {
         const newest = guestsCache[guestsCache.length - 1];
         if (newest && newest.firstName) {
-          showToast(`✨ В книге: ${newest.firstName} ${newest.lastName || ''}`);
+          showToast(`✨ Жаңа жазба: ${newest.firstName} ${newest.lastName || ''}`);
         }
       }
       lastGuestsCount = guestsCache.length;
@@ -707,6 +639,9 @@
 
     async function submitGuest(e) {
       e.preventDefault();
+      const errBox = document.getElementById('guestError');
+      errBox.classList.add('hidden');
+
       const firstName = document.getElementById('firstName').value.trim();
       const lastName = document.getElementById('lastName').value.trim();
       const proverb = document.getElementById('guestProverb').value.trim();
@@ -714,7 +649,7 @@
 
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Отправка...';
+      btn.textContent = 'Жіберілуде...';
 
       const newGuest = { firstName, lastName, proverb, time: Date.now() };
 
@@ -725,23 +660,24 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newGuest)
           });
-          if (!res.ok) throw new Error('HTTP error');
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
         } catch (err) {
-          alert('Не удалось отправить данные. Проверьте интернет.');
+          errBox.textContent = `Жіберілмеді: ${err.message}. Firebase Rules ашық екенін тексеріңіз.`;
+          errBox.classList.remove('hidden');
           btn.disabled = false;
-          btn.textContent = 'Жіберу (Отправить)';
+          btn.textContent = 'Жіберу';
           return;
         }
       } else {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY_GUESTS);
-          const list = raw ? JSON.parse(raw) : [];
+          const list = JSON.parse(localStorage.getItem(STORAGE_KEY_GUESTS) || '[]');
           list.push(newGuest);
           localStorage.setItem(STORAGE_KEY_GUESTS, JSON.stringify(list));
         } catch (err) {
-          alert('Ошибка сохранения.');
+          errBox.textContent = 'Сақтау кезінде қате шықты.';
+          errBox.classList.remove('hidden');
           btn.disabled = false;
-          btn.textContent = 'Жіберу (Отправить)';
+          btn.textContent = 'Жіберу';
           return;
         }
       }
@@ -751,7 +687,7 @@
     }
 
     async function clearGuests() {
-      if (!confirm('Очистить весь список гостей, подключений и пословиц?')) return;
+      if (!confirm('Қонақтар тізімін және мақалдарды тазалау керек пе?')) return;
       if (isFirebaseConfigured) {
         try {
           await Promise.all([
@@ -759,7 +695,7 @@
             fetch(`${dbBaseUrl}/connected.json`, { method: 'DELETE' })
           ]);
         } catch (err) {
-          alert('Не удалось очистить базу данных.');
+          alert('Базаны тазалау мүмкін болмады.');
           return;
         }
       } else {
@@ -777,11 +713,8 @@
     }
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
     }
 
     function updateTimerDisplay() {
@@ -809,7 +742,6 @@
             clearInterval(timerInterval);
             timerRunning = false;
             btn.textContent = '▶ Старт';
-            playBeep();
           }
         }, 1000);
       }
@@ -823,32 +755,16 @@
       updateTimerDisplay();
     }
 
-    function playBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = 660;
-        gain.gain.value = 0.25;
-        osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 600);
-      } catch (e) {}
-    }
-
     function generateQR() {
       const qrContainer = document.getElementById('qrcode');
       qrContainer.innerHTML = '';
-      if (typeof QRCode === 'undefined') {
-        qrContainer.textContent = 'QR-библиотека не загрузилась';
-        return;
-      }
+      if (typeof QRCode === 'undefined') return;
       const baseUrl = window.location.href.split('?')[0];
+      const qrUrl = isFirebaseConfigured
+        ? `${baseUrl}?mode=guest&db=${encodeURIComponent(dbBaseUrl)}`
+        : `${baseUrl}?mode=guest`;
       new QRCode(qrContainer, {
-        text: baseUrl + '?mode=guest',
+        text: qrUrl,
         width: 180,
         height: 180,
         colorDark: '#071936',
@@ -880,10 +796,9 @@
 
       const mid = Math.ceil(guestsCache.length / 2);
       guestsCache.forEach((guest, index) => {
-        if (!guest) return;
         const li = document.createElement('li');
         li.className = 'guest-item';
-        const icon = (guest.proverb && String(guest.proverb).trim()) ? ' 💬' : '';
+        const icon = guest.proverb && String(guest.proverb).trim() ? ' 💬' : '';
         li.innerHTML = `<span class="guest-num">${index + 1}</span> ${escapeHtml(guest.firstName)} ${escapeHtml(guest.lastName)}${icon}`;
         if (index < mid) leftList.appendChild(li);
         else rightList.appendChild(li);
@@ -896,7 +811,7 @@
       const authorEl = document.getElementById('ledAuthorText');
 
       if (list.length === 0) {
-        quoteEl.innerHTML = 'Пока никто не отправил свою пословицу.<br>Сканируйте QR-код и напишите самую смешную!';
+        quoteEl.innerHTML = 'Әзірге ешкім мақал жібермеді.<br>QR-код арқылы өзіңіздің мақалыңызды жазыңыз!';
         authorEl.classList.add('hidden');
         return;
       }
@@ -906,20 +821,20 @@
 
       const item = list[currentLedIndex];
       quoteEl.textContent = `«${String(item.proverb).trim()}»`;
-      authorEl.textContent = `— ${item.firstName || 'Гость'} ${item.lastName || ''} (${currentLedIndex + 1}/${list.length})`;
+      authorEl.textContent = `— ${item.firstName || 'Қонақ'} ${item.lastName || ''} (${currentLedIndex + 1}/${list.length})`;
       authorEl.classList.remove('hidden');
     }
 
     function nextLedProverb() {
       const list = getGuestProverbs();
-      if (list.length === 0) return;
+      if (!list.length) return;
       currentLedIndex = (currentLedIndex + 1) % list.length;
       renderLedScreen();
     }
 
     function prevLedProverb() {
       const list = getGuestProverbs();
-      if (list.length === 0) return;
+      if (!list.length) return;
       currentLedIndex = (currentLedIndex - 1 + list.length) % list.length;
       renderLedScreen();
     }
@@ -929,10 +844,10 @@
       if (autoPlayInterval) {
         clearInterval(autoPlayInterval);
         autoPlayInterval = null;
-        btn.textContent = '▶ Автопоказ';
+        btn.textContent = '▶ Автокөрсету';
       } else {
         autoPlayInterval = setInterval(nextLedProverb, 4500);
-        btn.textContent = '⏸ Стоп';
+        btn.textContent = '⏸ Тоқтату';
       }
     }
 
@@ -949,9 +864,7 @@
         const div = document.createElement('div');
         div.className = 'proverb-item';
         div.innerHTML = text.replace(/\[NAME\]/g, () => {
-          if (!useNames || shuffled.length === 0) {
-            return `<span class="name-slot">.............</span>`;
-          }
+          if (!useNames || shuffled.length === 0) return `<span class="name-slot">.............</span>`;
           const g = shuffled[nameIdx % shuffled.length];
           nameIdx++;
           return `<span class="name-slot filled">${escapeHtml(g.firstName)} ${escapeHtml(g.lastName || '')}</span>`;
@@ -961,8 +874,8 @@
     }
 
     function fillProverbs() {
-      if (guestsCache.filter(g => g && g.firstName).length === 0) {
-        alert('Пока нет записавшихся гостей.');
+      if (!guestsCache.filter(g => g && g.firstName).length) {
+        alert('Әзірге тіркелген қонақ жоқ.');
         return;
       }
       renderProverbs(true);

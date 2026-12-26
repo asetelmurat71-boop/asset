@@ -12,9 +12,9 @@
       --bg-light: #0f3266;
       --gold: #d4af37;
       --gold-light: #f9e29c;
-      --gold-dark: #997416;
       --crimson: #8b1e24;
       --paper: #fdf6e3;
+      --green: #4caf50;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,13 +44,46 @@
       border-radius: 8px;
     }
 
-    /* Кнопка полного экрана в углу */
+    .led-toast-container {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .led-toast {
+      background: linear-gradient(135deg, rgba(16, 42, 82, 0.96), rgba(7, 25, 54, 0.96));
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideInToast 0.4s ease, fadeOutToast 0.5s ease 3.5s forwards;
+    }
+    @keyframes slideInToast {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeOutToast {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-20px); }
+    }
+
     .fullscreen-corner-btn {
       position: fixed;
       top: 20px;
       right: 22px;
       z-index: 200;
-      background: rgba(16, 42, 82, 0.85);
+      background: rgba(16, 42, 82, 0.9);
       color: var(--gold-light);
       border: 1.5px solid var(--gold);
       padding: 8px 14px;
@@ -58,13 +91,9 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(6px);
       transition: all 0.2s;
     }
-    .fullscreen-corner-btn:hover {
-      background: var(--gold);
-      color: #000;
-    }
+    .fullscreen-corner-btn:hover { background: var(--gold); color: #000; }
 
     header {
       text-align: center;
@@ -109,12 +138,11 @@
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 16px 20px 70px;
+      padding: 16px 20px 50px;
       position: relative;
       z-index: 10;
     }
 
-    /* Панель управления + Таймер */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -126,20 +154,15 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 14px;
       padding: 12px 18px;
-      backdrop-filter: blur(8px);
     }
 
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     .btn {
       background: linear-gradient(135deg, #d4af37, #b38728);
       color: #1a1100;
       border: 1.5px solid var(--gold-light);
-      padding: 10px 18px;
+      padding: 10px 16px;
       font-size: 13px;
       font-weight: 800;
       border-radius: 8px;
@@ -149,76 +172,69 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, #f9e29c, #d4af37);
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-    }
-    .btn-secondary:hover {
-      background: rgba(212, 175, 55, 0.25);
-      color: #fff;
-    }
-    .btn-danger {
-      background: rgba(139, 30, 36, 0.85);
-      color: #ffd7d7;
-      border: 1px solid #ff6b6b;
-    }
+    .btn:hover { transform: translateY(-2px); background: linear-gradient(135deg, #f9e29c, #d4af37); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.1); color: var(--gold-light); border: 1px solid var(--gold); }
+    .btn-secondary:hover { background: rgba(212, 175, 55, 0.25); color: #fff; }
+    .btn-danger { background: rgba(139, 30, 36, 0.85); color: #ffd7d7; border: 1px solid #ff6b6b; }
 
-    /* Виджет таймера */
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(76, 175, 80, 0.18);
+      border: 1.5px solid #81c784;
+      color: #c8e6c9;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .online-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 10px #4caf50;
+      animation: blinkDot 1.4s infinite;
+    }
+    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
     .timer-widget {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: rgba(0, 0, 0, 0.35);
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 10px;
       border: 1px solid var(--gold);
     }
-
     .timer-display {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--gold-light);
-      min-width: 78px;
+      min-width: 72px;
       text-align: center;
-      letter-spacing: 1px;
     }
-    .timer-display.warning {
-      color: #ff5252;
-      animation: pulseWarn 0.8s infinite;
-    }
-    @keyframes pulseWarn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-
+    .timer-display.warning { color: #ff5252; animation: pulseWarn 0.8s infinite; }
+    @keyframes pulseWarn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
     .timer-btn {
       background: rgba(212, 175, 55, 0.2);
       color: var(--gold-light);
       border: 1px solid var(--gold);
       border-radius: 6px;
-      padding: 5px 9px;
+      padding: 5px 8px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
     .timer-btn:hover { background: var(--gold); color: #000; }
 
-    /* Сетка: QR + Книга */
     .host-grid {
       display: grid;
       grid-template-columns: 300px 1fr;
       gap: 26px;
       align-items: start;
     }
-    @media (max-width: 900px) {
-      .host-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .host-grid { grid-template-columns: 1fr; } }
 
     .qr-card {
       background: rgba(255, 255, 255, 0.06);
@@ -226,29 +242,17 @@
       border-radius: 16px;
       padding: 20px;
       text-align: center;
-      backdrop-filter: blur(8px);
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
-    .qr-card h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--gold-light);
-      font-size: 19px;
-      margin-bottom: 8px;
-    }
+    .qr-card h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 19px; margin-bottom: 8px; }
     #qrcode {
       background: #fff;
       padding: 12px;
       border-radius: 12px;
       display: inline-block;
       margin: 8px auto 12px;
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
     }
-    .guest-counter {
-      font-size: 14px;
-      color: var(--gold-light);
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .guest-counter { font-size: 14px; color: var(--gold-light); font-weight: 600; margin-top: 6px; }
     .guest-counter span {
       display: inline-block;
       background: var(--gold);
@@ -258,8 +262,8 @@
       font-weight: 800;
       margin-left: 4px;
     }
+    .sync-status { font-size: 11px; margin-top: 10px; color: #a5d6a7; }
 
-    /* Открытая книга */
     .book {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -319,12 +323,8 @@
       text-align: center;
       margin-top: 60px;
     }
-    @media (max-width: 700px) {
-      .book { grid-template-columns: 1fr; }
-      .book::after { display: none; }
-    }
+    @media (max-width: 700px) { .book { grid-template-columns: 1fr; } .book::after { display: none; } }
 
-    /* Вкладка 2: 7 пословиц */
     .proverbs-card {
       background: var(--paper);
       color: #2b1d0e;
@@ -369,14 +369,8 @@
       color: var(--gold-light);
       border: 1px solid var(--gold);
       border-radius: 8px;
-      animation: popIn 0.35s ease;
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.75); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Вкладка 3: LED-ЭКРАН с пословицами гостей */
     .led-screen-card {
       background: radial-gradient(circle at top, #173a75 0%, #06132b 100%);
       border: 4px solid var(--gold);
@@ -388,33 +382,19 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 0 45px rgba(212, 175, 55, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.6);
-      position: relative;
+      box-shadow: 0 0 45px rgba(212, 175, 55, 0.3);
     }
-    .led-label {
-      color: var(--gold-light);
-      font-size: 14px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 24px;
-    }
+    .led-label { color: var(--gold-light); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 24px; }
     .led-quote {
       font-family: 'Playfair Display', serif;
       font-size: clamp(26px, 4.2vw, 52px);
       line-height: 1.35;
       color: #fff6d1;
-      text-shadow: 0 4px 25px rgba(212, 175, 55, 0.45);
       max-width: 920px;
       margin-bottom: 24px;
-      animation: fadeQuote 0.5s ease;
-    }
-    @keyframes fadeQuote {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+      word-break: break-word;
     }
     .led-author {
-      font-family: 'Montserrat', sans-serif;
       font-size: clamp(16px, 2vw, 22px);
       font-weight: 800;
       color: var(--crimson);
@@ -423,41 +403,22 @@
       border-radius: 30px;
       display: inline-block;
     }
-    .led-nav {
-      display: flex;
-      gap: 12px;
-      margin-top: 30px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .led-nav { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
 
-    /* Экран гостя (регистрация + своя пословица) */
     .guest-form-card {
       max-width: 460px;
-      margin: 20px auto;
+      margin: 24px auto;
       background: rgba(255, 255, 255, 0.08);
       border: 2px solid var(--gold);
       border-radius: 18px;
       padding: 28px 24px;
-      backdrop-filter: blur(10px);
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
       text-align: center;
     }
-    .guest-form-card h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      font-size: 24px;
-    }
+    .guest-form-card h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); margin-bottom: 6px; font-size: 24px; }
     .guest-form-card p { font-size: 13px; color: #dbe4f3; margin-bottom: 18px; }
     .input-group { text-align: left; margin-bottom: 14px; }
-    .input-group label {
-      display: block;
-      color: var(--gold-light);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
+    .input-group label { display: block; color: var(--gold-light); font-size: 13px; font-weight: 600; margin-bottom: 5px; }
     .input-group input,
     .input-group textarea {
       width: 100%;
@@ -472,11 +433,6 @@
       outline: none;
     }
     .input-group textarea { min-height: 85px; resize: vertical; }
-    .input-group input:focus,
-    .input-group textarea:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
-    }
     .success-box {
       background: rgba(46, 125, 50, 0.25);
       border: 2px solid #81c784;
@@ -489,30 +445,13 @@
     }
 
     .hidden { display: none !important; }
-
-    .mode-switch-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 22px;
-      z-index: 200;
-      background: #102a52;
-      color: var(--gold-light);
-      border: 1.5px solid var(--gold);
-      padding: 9px 16px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    }
-    .mode-switch-btn:hover { background: var(--gold); color: #000; }
   </style>
 </head>
 <body>
 
   <div class="border-frame"></div>
-
-  <button class="fullscreen-corner-btn" onclick="toggleFullscreen()">⛶ На весь экран</button>
+  <div class="led-toast-container" id="toastContainer"></div>
+  <button class="fullscreen-corner-btn hidden" id="fullscreenBtn" type="button" onclick="toggleFullscreen()">⛶ На весь экран</button>
 
   <header>
     <div class="badge-top">ТОЙ ОЙЫНЫ</div>
@@ -522,28 +461,28 @@
 
   <main class="container">
 
-    <!-- ================= ЭКРАН ВЕДУЩЕГО ================= -->
-    <div id="hostView">
+    <!-- ЭКРАН ВЕДУЩЕГО (скрыт от гостей) -->
+    <div id="hostView" class="hidden">
       <div class="top-bar">
         <div class="controls">
-          <button class="btn" id="btnShowBook" onclick="showTab('book')">📖 Книга и QR</button>
-          <button class="btn btn-secondary" id="btnShowGame" onclick="showTab('game')">🎯 7 пословиц</button>
-          <button class="btn btn-secondary" id="btnShowLed" onclick="showTab('led')">📺 LED-экран (<span id="proverbCount">0</span>)</button>
-          <button class="btn btn-secondary" onclick="addDemoGuests()">➕ Тест-гости</button>
-          <button class="btn btn-danger" onclick="clearGuests()">🗑 Очистить</button>
+          <button class="btn" id="btnShowBook" type="button" onclick="showTab('book')">📖 Книга и QR</button>
+          <button class="btn btn-secondary" id="btnShowGame" type="button" onclick="showTab('game')">🎯 7 пословиц</button>
+          <button class="btn btn-secondary" id="btnShowLed" type="button" onclick="showTab('led')">📺 LED-экран (<span id="proverbCount">0</span>)</button>
+          <button class="btn btn-danger" type="button" onclick="clearGuests()">🗑 Очистить</button>
+          <div class="online-pill" title="Гости, перешедшие по QR-коду">
+            <span class="online-dot"></span> Подключилось: <span id="connectedCount">0</span>
+          </div>
         </div>
 
-        <!-- ТАЙМЕР -->
         <div class="timer-widget">
           <div class="timer-display" id="timerDisplay">01:00</div>
-          <button class="timer-btn" id="timerStartBtn" onclick="toggleTimer()">▶ Старт</button>
-          <button class="timer-btn" onclick="resetTimer(60)">↺</button>
-          <button class="timer-btn" onclick="resetTimer(30)">30с</button>
-          <button class="timer-btn" onclick="resetTimer(90)">90с</button>
+          <button class="timer-btn" id="timerStartBtn" type="button" onclick="toggleTimer()">▶ Старт</button>
+          <button class="timer-btn" type="button" onclick="resetTimer(60)">↺</button>
+          <button class="timer-btn" type="button" onclick="resetTimer(30)">30с</button>
+          <button class="timer-btn" type="button" onclick="resetTimer(90)">90с</button>
         </div>
       </div>
 
-      <!-- Вкладка 1: QR-код и Открытая книга -->
       <div id="tabBook" class="host-grid">
         <div class="qr-card">
           <h2>Скан жасаңыз!</h2>
@@ -552,8 +491,9 @@
           </p>
           <div id="qrcode"></div>
           <div class="guest-counter">
-            Записалось гостей: <span id="guestCount">0</span>
+            Записалось в книгу: <span id="guestCount">0</span>
           </div>
+          <div class="sync-status" id="syncStatus">Ожидание подключения...</div>
         </div>
 
         <div class="book">
@@ -571,18 +511,16 @@
         </div>
       </div>
 
-      <!-- Вкладка 2: Игра с 7 пословицами -->
       <div id="tabGame" class="hidden">
         <div class="proverbs-card">
           <h2>Кім тапқыр? (Адам аттарын қою ойыны)</h2>
           <div style="text-align: center; margin-bottom: 20px;">
-            <button class="btn" onclick="fillProverbs()">🎲 Есімдерді қою (Подставить имена)</button>
+            <button class="btn" type="button" onclick="fillProverbs()">🎲 Есімдерді қою (Подставить имена)</button>
           </div>
           <div class="proverb-list" id="proverbList"></div>
         </div>
       </div>
 
-      <!-- Вкладка 3: LED-ЭКРАН с пословицами гостей -->
       <div id="tabLed" class="hidden">
         <div class="led-screen-card">
           <div class="led-label">★ Қонақтардың қызықты мақал-мәтелдері ★</div>
@@ -591,19 +529,19 @@
           </div>
           <div class="led-author hidden" id="ledAuthorText"></div>
           <div class="led-nav">
-            <button class="btn btn-secondary" onclick="prevLedProverb()">◀ Пред.</button>
-            <button class="btn" id="autoPlayBtn" onclick="toggleAutoPlay()">▶ Автопоказ</button>
-            <button class="btn btn-secondary" onclick="nextLedProverb()">След. ▶</button>
+            <button class="btn btn-secondary" type="button" onclick="prevLedProverb()">◀ Пред.</button>
+            <button class="btn" id="autoPlayBtn" type="button" onclick="toggleAutoPlay()">▶ Автопоказ</button>
+            <button class="btn btn-secondary" type="button" onclick="nextLedProverb()">След. ▶</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ================= ЭКРАН ГОСТЯ (ТЕЛЕФОН) ================= -->
+    <!-- ЭКРАН ГОСТЯ (только форма регистрации) -->
     <div id="guestView" class="hidden">
       <div class="guest-form-card">
         <h2>Қош келдіңіз!</h2>
-        <p>Запишитесь в книгу гостей и отправьте свою смешную или интересную пословицу на LED-экран!</p>
+        <p>Вы успешно подключились! Запишитесь в книгу гостей и отправьте свою смешную пословицу на LED-экран.</p>
         <form id="guestForm" onsubmit="submitGuest(event)">
           <div class="input-group">
             <label for="firstName">Аты (Имя) *</label>
@@ -617,7 +555,7 @@
             <label for="guestProverb">Ваша смешная/интересная пословица (на LED-экран)</label>
             <textarea id="guestProverb" placeholder="Например: Тойға барсаң, тойып бар!"></textarea>
           </div>
-          <button type="submit" class="btn" style="width: 100%; margin-top: 6px; padding: 13px;">
+          <button type="submit" id="submitBtn" class="btn" style="width: 100%; margin-top: 6px; padding: 13px;">
             Жіберу (Отправить)
           </button>
         </form>
@@ -630,10 +568,15 @@
 
   </main>
 
-  <button class="mode-switch-btn" id="modeToggleBtn" onclick="toggleMode()">📱 Режим гостя</button>
-
   <script>
-    const STORAGE_KEY = 'toi_guests_list_v2';
+    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШУ FIREBASE REALTIME DATABASE (без / в конце)
+    // Пример: 'https://toi-game-default-rtdb.firebaseio.com'
+    const FIREBASE_DB_URL = 'ВАША_ССЫЛКА_НА_FIREBASE';
+
+    const STORAGE_KEY_GUESTS = 'toi_guests_list_v5';
+    const STORAGE_KEY_CONNECTED = 'toi_connected_list_v5';
+    const isFirebaseConfigured = /^https?:\/\//i.test(FIREBASE_DB_URL.trim());
+    const dbBaseUrl = isFirebaseConfigured ? FIREBASE_DB_URL.trim().replace(/\/+$/, '') : '';
 
     const PROVERBS = [
       '1. «Атың шықпаса [NAME]»',
@@ -645,32 +588,194 @@
       '7. «[NAME] басынан шіриді»'
     ];
 
-    let isGuestMode = false;
+    let guestsCache = [];
+    let lastConnectedCount = null;
+    let lastGuestsCount = null;
     let currentLedIndex = 0;
     let autoPlayInterval = null;
-
-    // Таймер
     let timerSeconds = 60;
     let timerInterval = null;
     let timerRunning = false;
 
     function init() {
       const params = new URLSearchParams(window.location.search);
-      setMode(params.get('mode') === 'guest');
-      generateQR();
+      const isGuest = params.get('mode') === 'guest';
+
+      if (isGuest) {
+        document.getElementById('guestView').classList.remove('hidden');
+        document.getElementById('hostView').classList.add('hidden');
+        document.getElementById('fullscreenBtn').classList.add('hidden');
+        notifyGuestConnected();
+      } else {
+        document.getElementById('hostView').classList.remove('hidden');
+        document.getElementById('guestView').classList.add('hidden');
+        document.getElementById('fullscreenBtn').classList.remove('hidden');
+        generateQR();
+        renderProverbs(false);
+        fetchAllData();
+        setInterval(fetchAllData, 2500);
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_KEY_GUESTS || e.key === STORAGE_KEY_CONNECTED) {
+            fetchAllData();
+          }
+        });
+      }
+    }
+
+    async function notifyGuestConnected() {
+      const ping = { time: Date.now(), id: Math.random().toString(36).slice(2, 8) };
+      if (isFirebaseConfigured) {
+        try {
+          await fetch(`${dbBaseUrl}/connected.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(ping)
+          });
+        } catch (e) {}
+      } else {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CONNECTED);
+          const list = raw ? JSON.parse(raw) : [];
+          list.push(ping);
+          localStorage.setItem(STORAGE_KEY_CONNECTED, JSON.stringify(list));
+        } catch (e) {}
+      }
+    }
+
+    function showToast(text) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'led-toast';
+      toast.textContent = text;
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 4200);
+    }
+
+    async function fetchAllData() {
+      const statusEl = document.getElementById('syncStatus');
+      let connectedList = [];
+
+      if (isFirebaseConfigured) {
+        try {
+          const [gRes, cRes] = await Promise.all([
+            fetch(`${dbBaseUrl}/guests.json`),
+            fetch(`${dbBaseUrl}/connected.json`)
+          ]);
+          const gData = gRes.ok ? await gRes.json() : null;
+          const cData = cRes.ok ? await cRes.json() : null;
+          guestsCache = gData && typeof gData === 'object' ? Object.values(gData).filter(Boolean) : [];
+          connectedList = cData && typeof cData === 'object' ? Object.values(cData).filter(Boolean) : [];
+          if (statusEl) statusEl.textContent = '● Онлайн-синхронизация активна';
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '⚠ Ошибка связи с базой данных';
+        }
+      } else {
+        try {
+          const rawG = localStorage.getItem(STORAGE_KEY_GUESTS);
+          const rawC = localStorage.getItem(STORAGE_KEY_CONNECTED);
+          guestsCache = rawG ? JSON.parse(rawG) : [];
+          connectedList = rawC ? JSON.parse(rawC) : [];
+        } catch (e) {
+          guestsCache = [];
+          connectedList = [];
+        }
+        if (statusEl) statusEl.textContent = '● Локальный режим (укажите ссылку Firebase)';
+      }
+
+      if (lastConnectedCount !== null && connectedList.length > lastConnectedCount) {
+        showToast('🟢 Гость подключился по QR-коду!');
+      }
+      lastConnectedCount = connectedList.length;
+
+      if (lastGuestsCount !== null && guestsCache.length > lastGuestsCount) {
+        const newest = guestsCache[guestsCache.length - 1];
+        if (newest && newest.firstName) {
+          showToast(`✨ В книге: ${newest.firstName} ${newest.lastName || ''}`);
+        }
+      }
+      lastGuestsCount = guestsCache.length;
+
+      const connEl = document.getElementById('connectedCount');
+      if (connEl) connEl.textContent = Math.max(connectedList.length, guestsCache.length);
+
+      renderGuests();
+      renderLedScreen();
+    }
+
+    async function submitGuest(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const proverb = document.getElementById('guestProverb').value.trim();
+      if (!firstName || !lastName) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Отправка...';
+
+      const newGuest = { firstName, lastName, proverb, time: Date.now() };
+
+      if (isFirebaseConfigured) {
+        try {
+          const res = await fetch(`${dbBaseUrl}/guests.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newGuest)
+          });
+          if (!res.ok) throw new Error('HTTP error');
+        } catch (err) {
+          alert('Не удалось отправить данные. Проверьте интернет.');
+          btn.disabled = false;
+          btn.textContent = 'Жіберу (Отправить)';
+          return;
+        }
+      } else {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_GUESTS);
+          const list = raw ? JSON.parse(raw) : [];
+          list.push(newGuest);
+          localStorage.setItem(STORAGE_KEY_GUESTS, JSON.stringify(list));
+        } catch (err) {
+          alert('Ошибка сохранения.');
+          btn.disabled = false;
+          btn.textContent = 'Жіберу (Отправить)';
+          return;
+        }
+      }
+
+      document.getElementById('guestForm').classList.add('hidden');
+      document.getElementById('guestSuccess').classList.remove('hidden');
+    }
+
+    async function clearGuests() {
+      if (!confirm('Очистить весь список гостей, подключений и пословиц?')) return;
+      if (isFirebaseConfigured) {
+        try {
+          await Promise.all([
+            fetch(`${dbBaseUrl}/guests.json`, { method: 'DELETE' }),
+            fetch(`${dbBaseUrl}/connected.json`, { method: 'DELETE' })
+          ]);
+        } catch (err) {
+          alert('Не удалось очистить базу данных.');
+          return;
+        }
+      } else {
+        localStorage.removeItem(STORAGE_KEY_GUESTS);
+        localStorage.removeItem(STORAGE_KEY_CONNECTED);
+      }
+      guestsCache = [];
+      lastConnectedCount = 0;
+      lastGuestsCount = 0;
+      currentLedIndex = 0;
+      document.getElementById('connectedCount').textContent = '0';
       renderGuests();
       renderProverbs(false);
       renderLedScreen();
-
-      window.addEventListener('storage', (e) => {
-        if (e.key === STORAGE_KEY) {
-          renderGuests();
-          renderLedScreen();
-        }
-      });
     }
 
-    // Полноэкранный режим
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
@@ -679,17 +784,12 @@
       }
     }
 
-    // Управление таймером
     function updateTimerDisplay() {
       const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
       const s = String(timerSeconds % 60).padStart(2, '0');
       const el = document.getElementById('timerDisplay');
       el.textContent = `${m}:${s}`;
-      if (timerSeconds <= 10 && timerSeconds > 0) {
-        el.classList.add('warning');
-      } else {
-        el.classList.remove('warning');
-      }
+      el.classList.toggle('warning', timerSeconds <= 10 && timerSeconds > 0);
     }
 
     function toggleTimer() {
@@ -725,7 +825,9 @@
 
     function playBeep() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.connect(gain);
@@ -737,10 +839,13 @@
       } catch (e) {}
     }
 
-    // Генерация QR-кода
     function generateQR() {
       const qrContainer = document.getElementById('qrcode');
       qrContainer.innerHTML = '';
+      if (typeof QRCode === 'undefined') {
+        qrContainer.textContent = 'QR-библиотека не загрузилась';
+        return;
+      }
       const baseUrl = window.location.href.split('?')[0];
       new QRCode(qrContainer, {
         text: baseUrl + '?mode=guest',
@@ -752,54 +857,39 @@
       });
     }
 
-    function getGuests() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveGuests(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      renderGuests();
-      renderLedScreen();
-    }
-
     function getGuestProverbs() {
-      return getGuests().filter(g => g.proverb && g.proverb.trim().length > 0);
+      return guestsCache.filter(g => g && typeof g.proverb === 'string' && g.proverb.trim().length > 0);
     }
 
     function renderGuests() {
-      const guests = getGuests();
       const leftList = document.getElementById('leftPageList');
       const rightList = document.getElementById('rightPageList');
       const emptyMsg = document.getElementById('emptyBookMsg');
 
-      document.getElementById('guestCount').textContent = guests.length;
+      document.getElementById('guestCount').textContent = guestsCache.length;
       document.getElementById('proverbCount').textContent = getGuestProverbs().length;
 
       leftList.innerHTML = '';
       rightList.innerHTML = '';
 
-      if (guests.length === 0) {
+      if (guestsCache.length === 0) {
         emptyMsg.classList.remove('hidden');
         return;
       }
       emptyMsg.classList.add('hidden');
 
-      const mid = Math.ceil(guests.length / 2);
-      guests.forEach((guest, index) => {
+      const mid = Math.ceil(guestsCache.length / 2);
+      guestsCache.forEach((guest, index) => {
+        if (!guest) return;
         const li = document.createElement('li');
         li.className = 'guest-item';
-        const icon = (guest.proverb && guest.proverb.trim()) ? ' 💬' : '';
+        const icon = (guest.proverb && String(guest.proverb).trim()) ? ' 💬' : '';
         li.innerHTML = `<span class="guest-num">${index + 1}</span> ${escapeHtml(guest.firstName)} ${escapeHtml(guest.lastName)}${icon}`;
         if (index < mid) leftList.appendChild(li);
         else rightList.appendChild(li);
       });
     }
 
-    // LED-экран
     function renderLedScreen() {
       const list = getGuestProverbs();
       const quoteEl = document.getElementById('ledQuoteText');
@@ -815,8 +905,8 @@
       if (currentLedIndex < 0) currentLedIndex = list.length - 1;
 
       const item = list[currentLedIndex];
-      quoteEl.textContent = `«${item.proverb}»`;
-      authorEl.textContent = `— ${item.firstName} ${item.lastName} (${currentLedIndex + 1}/${list.length})`;
+      quoteEl.textContent = `«${String(item.proverb).trim()}»`;
+      authorEl.textContent = `— ${item.firstName || 'Гость'} ${item.lastName || ''} (${currentLedIndex + 1}/${list.length})`;
       authorEl.classList.remove('hidden');
     }
 
@@ -846,13 +936,13 @@
       }
     }
 
-    // 7 пословиц
     function renderProverbs(useNames) {
       const container = document.getElementById('proverbList');
-      const guests = getGuests();
+      if (!container) return;
       container.innerHTML = '';
 
-      const shuffled = [...guests].sort(() => Math.random() - 0.5);
+      const validGuests = guestsCache.filter(g => g && g.firstName);
+      const shuffled = [...validGuests].sort(() => Math.random() - 0.5);
       let nameIdx = 0;
 
       PROVERBS.forEach((text) => {
@@ -864,53 +954,18 @@
           }
           const g = shuffled[nameIdx % shuffled.length];
           nameIdx++;
-          return `<span class="name-slot filled">${escapeHtml(g.firstName)} ${escapeHtml(g.lastName)}</span>`;
+          return `<span class="name-slot filled">${escapeHtml(g.firstName)} ${escapeHtml(g.lastName || '')}</span>`;
         });
         container.appendChild(div);
       });
     }
 
     function fillProverbs() {
-      if (getGuests().length === 0) {
-        alert('Сначала добавьте гостей (отсканируйте QR-код или нажмите «Тест-гости»).');
+      if (guestsCache.filter(g => g && g.firstName).length === 0) {
+        alert('Пока нет записавшихся гостей.');
         return;
       }
       renderProverbs(true);
-    }
-
-    // Отправка формы гостя
-    function submitGuest(e) {
-      e.preventDefault();
-      const firstName = document.getElementById('firstName').value.trim();
-      const lastName = document.getElementById('lastName').value.trim();
-      const proverb = document.getElementById('guestProverb').value.trim();
-      if (!firstName || !lastName) return;
-
-      const guests = getGuests();
-      guests.push({ firstName, lastName, proverb });
-      saveGuests(guests);
-
-      document.getElementById('guestForm').classList.add('hidden');
-      document.getElementById('guestSuccess').classList.remove('hidden');
-    }
-
-    function addDemoGuests() {
-      const demo = [
-        { firstName: 'Арман', lastName: 'Сериков', proverb: 'Тойға барсаң, телефонды зарядтап бар!' },
-        { firstName: 'Айгуль', lastName: 'Касымова', proverb: 'Қонақ келсе — ет, Wi-Fi болса — интернет!' },
-        { firstName: 'Ерлан', lastName: 'Нургалиев', proverb: 'Тамада жақсы болса, би де тоқтамайды!' },
-        { firstName: 'Динара', lastName: 'Омарова', proverb: 'Сарқытсыз үйге қайтқанша, тойда қонып қал!' }
-      ];
-      saveGuests(getGuests().concat(demo));
-    }
-
-    function clearGuests() {
-      if (confirm('Очистить весь список гостей и пословиц?')) {
-        saveGuests([]);
-        renderProverbs(false);
-        currentLedIndex = 0;
-        renderLedScreen();
-      }
     }
 
     function showTab(tab) {
@@ -925,27 +980,8 @@
       if (tab === 'led') renderLedScreen();
     }
 
-    function setMode(guest) {
-      isGuestMode = guest;
-      document.getElementById('hostView').classList.toggle('hidden', guest);
-      document.getElementById('guestView').classList.toggle('hidden', !guest);
-      document.getElementById('modeToggleBtn').textContent = guest ? '🖥 Экран ведущего' : '📱 Режим гостя';
-      if (guest) {
-        document.getElementById('guestForm').classList.remove('hidden');
-        document.getElementById('guestSuccess').classList.add('hidden');
-        document.getElementById('firstName').value = '';
-        document.getElementById('lastName').value = '';
-        document.getElementById('guestProverb').value = '';
-      } else {
-        renderGuests();
-        renderLedScreen();
-      }
-    }
-
-    function toggleMode() { setMode(!isGuestMode); }
-
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
